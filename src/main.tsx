@@ -5,6 +5,8 @@ import "./portfolio.css";
 import "./scroll-story.css";
 import "./portfolio-theme.css";
 import "./theme.css";
+import "./refined-portfolio.css";
+import "./studio.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

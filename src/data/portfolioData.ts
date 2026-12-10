@@ -85,17 +85,17 @@ export const heroData = {
 };
 
 export const aboutData = {
-  eyebrow: "Executive Profile",
-  title: "A principal-level business and product partner for banking transformation.",
+  eyebrow: "Working approach",
+  title: "Product ownership and business analysis for banking.",
   paragraphs: [
-    "Ta Anh Luan is positioned as a senior business and product professional focused on turning ambiguity into actionable delivery direction for banking and financial services teams.",
-    "His profile emphasizes calm stakeholder facilitation, requirement discovery, backlog refinement, workflow understanding, and close collaboration with delivery teams to move from business need to product outcome with clarity.",
-    "Across digital banking and BFSI environments, he brings a strategic, execution-oriented mindset that balances business value, operational practicality, and implementation readiness.",
+    "I connect banking stakeholders and delivery teams around customer journeys, business rules and system constraints. My work spans digital banking, payments, lending, eKYC and integrations with core banking platforms.",
+    "I turn those inputs into backlog priorities, testable requirements and release decisions. Experience in consumer finance and insurance helps me handle regulated workflows across BFSI.",
+    "I also work with Agentic AI workflows that collect customer usage signals, analyze behavior and propose changes to the product roadmap. Product owners can then review the evidence and decide what to validate.",
   ],
   pillars: [
-    "Bridging business stakeholders and product delivery teams",
-    "Translating complex requirements into structured initiatives",
-    "Supporting product decisions with process and domain insight",
+    "Clarify the banking journey, rules and exceptions",
+    "Translate the evidence into priorities and testable requirements",
+    "Review roadmap recommendations against product goals and delivery constraints",
   ],
 };
 
@@ -112,9 +112,27 @@ export const strengths = [
   { title: "Team Collaboration", description: "Working effectively across disciplines to maintain momentum and shared understanding.", icon: UsersRound },
 ];
 
-export const experiences = [
+type CareerBrand = { name: string; file: string; onDark?: boolean };
+
+type CareerExperience = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  summary: string;
+  responsibilities: string[];
+  brand?: CareerBrand;
+  client?: CareerBrand;
+  result?: string;
+};
+
+// Career details are drawn from the existing portfolio and public CV.
+export const experiences: CareerExperience[] = [
   {
     company: "Axon Active Vietnam",
+    brand: { name: "Axon Active Vietnam", file: "axon.webp", onDark: true },
+    client: { name: "Migros Bank", file: "migros-bank.svg" },
+    result: "The cross-functional team delivered digital banking features and enhancements for Migros Bank.",
     role: "Product Owner",
     period: "October 2024 - Now",
     location: "Vietnam | Migros Bank (Switzerland)",
@@ -129,6 +147,8 @@ export const experiences = [
   },
   {
     company: "BIC Bank Cambodia",
+    brand: { name: "BIC Bank Cambodia", file: "bic-bank.png" },
+    result: "Key project milestones were delivered on time. The centralized Payment Hub was implemented, and the CV records improved transaction processing efficiency.",
     role: "Senior Business Analyst / Product Owner",
     period: "October 2023 - October 2024",
     location: "Cambodia",
@@ -142,21 +162,10 @@ export const experiences = [
     ],
   },
   {
-    company: "FPT Software",
-    role: "Project Manager - Scrum Master",
-    period: "April 2022 - November 2022",
-    location: "US, UK, India | B2C E-Commerce, Manufacturing",
-    summary:
-      "Managed Agile and hybrid delivery across B2C e-commerce and manufacturing projects, coordinating scopes, schedules, budgets, teams, and customer communication across US, UK, and India working environments.",
-    responsibilities: [
-      "Communicated project scope, schedules, and budgets with customers and contractors.",
-      "Prepared Jira and Excel financial reports including billing, overhead, and rate calculations.",
-      "Defined schedules, allocated resources, monitored progress, and supported a 40+ member team.",
-      "Resolved cross-functional issues across BA, QA, and development teams to keep deliverables on time.",
-    ],
-  },
-  {
     company: "Xebia Group - ABBank Project",
+    brand: { name: "Xebia Group", file: "xebia.svg" },
+    client: { name: "ABBank", file: "abbank.png" },
+    result: "The project delivered lending functionality, eKYC, and transaction banking services to market.",
     role: "Senior Business Analyst",
     period: "November 2022 - October 2023",
     location: "Vietnam | ABBank Digital Corporate Banking",
@@ -170,7 +179,25 @@ export const experiences = [
     ],
   },
   {
+    company: "FPT Software",
+    brand: { name: "FPT Software", file: "fpt.webp" },
+    result: "The CV records on-time project deliverables across three projects.",
+    role: "Project Manager - Scrum Master",
+    period: "April 2022 - November 2022",
+    location: "US, UK, India | B2C E-Commerce, Manufacturing",
+    summary:
+      "Managed Agile and hybrid delivery across B2C e-commerce and manufacturing projects, coordinating scopes, schedules, budgets, teams, and customer communication across US, UK, and India working environments.",
+    responsibilities: [
+      "Communicated project scope, schedules, and budgets with customers and contractors.",
+      "Prepared Jira and Excel financial reports including billing, overhead, and rate calculations.",
+      "Defined schedules, allocated resources, monitored progress, and supported a 40+ member team.",
+      "Resolved cross-functional issues across BA, QA, and development teams to keep deliverables on time.",
+    ],
+  },
+  {
     company: "Amaris Consulting - Mantu Group",
+    brand: { name: "Amaris Consulting · Mantu Group", file: "amaris.png" },
+    result: "The CV records on-time deliverables across two insurance transformation projects.",
     role: "Senior Business Analyst - Scrum Master",
     period: "January 2021 - April 2022",
     location: "US, UK, Hong Kong, Singapore, India, France, Australia",
@@ -185,6 +212,8 @@ export const experiences = [
   },
   {
     company: "JACCS Financial Group",
+    brand: { name: "JACCS Financial Group", file: "jaccs.png" },
+    result: "The CV records on-time project deliverables.",
     role: "Senior Business Analyst",
     period: "August 2020 - January 2021",
     location: "Japan, US | Financial Digital Transformation",
@@ -199,6 +228,8 @@ export const experiences = [
   },
   {
     company: "Innotech",
+    brand: { name: "Innotech", file: "innotech.png" },
+    result: "The CV records on-time deliverables for the three-month transformation project.",
     role: "Senior Business Analyst",
     period: "May 2020 - August 2020",
     location: "Vietnam | Financial Digital Transformation",
@@ -213,6 +244,8 @@ export const experiences = [
   },
   {
     company: "Home Credit",
+    brand: { name: "Home Credit", file: "home-credit.webp", onDark: true },
+    result: "The CV records on-time project deliverables and a technology transfer assignment in Prague.",
     role: "Project Coordinator / Business Analyst",
     period: "June 2018 - May 2020",
     location: "EU | Financial Digital Transformation",
@@ -227,6 +260,7 @@ export const experiences = [
   },
   {
     company: "Maersk Line",
+    brand: { name: "Maersk Line", file: "maersk.svg" },
     role: "Technical Support",
     period: "April 2017 - June 2018",
     location: "Technology Product Portfolios",
@@ -307,6 +341,17 @@ export const experienceSceneEntries = [
     period: "2014 - 2016",
   },
 ] as const;
+
+// Evidence: the BIC Bank Cambodia entry in public/Ta-Anh-Luan-CV.pdf.
+export const featuredBankingCase = {
+  title: "Centralized Payment Hub",
+  organization: "BIC Bank Cambodia",
+  role: "Senior Business Analyst / Product Owner",
+  period: "Oct 2023–Oct 2024",
+  problem: "BIC Bank needed to improve transaction processing as part of its digital banking work.",
+  decision: "I led the implementation of a centralized Payment Hub. I prioritized the digital banking backlog against business goals and stakeholder requirements, and led sprint planning and release management.",
+  outcome: "The Payment Hub was implemented. My CV records improved transaction processing efficiency.",
+};
 
 export const caseStudies = [
   {

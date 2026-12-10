@@ -1,0 +1,37 @@
+/* Walnut gives the room warmth. Champagne marks actions. Steel defines edges. */
+:is(.spatial-studio, .training-page) {
+  --room-bg: #f1ede5;
+  --room-ink: #2c211a;
+  --room-muted: #665447;
+  --room-accent: #754b1d;
+  --room-panel: #faf7f0;
+  --room-line: #766a5e46;
+  --room-chrome: #f8f4ed;
+  --room-light: #fffaf1;
+  --room-floor: #b4a28c40;
+  --room-silver-text: #64696d;
+  --room-rail: #777d82;
+  --room-trim: #81878d20;
+  --room-shadow: #3d2c211d;
+  --room-gold: linear-gradient(125deg, #f1d9a5, #d8b475);
+  --room-metal: linear-gradient(133deg, #e8ebed, #b7bcc0 35%, #eef0f1 66%, #a3a8ac);
+}
+
+html[data-theme='dark'] :is(.spatial-studio, .training-page) {
+  --room-bg: #211915;
+  --room-ink: #f6eee2;
+  --room-muted: #cab9a9;
+  --room-accent: #ecc88f;
+  --room-panel: #30251f;
+  --room-line: #cfc2b549;
+  --room-chrome: #241b17;
+  --room-light: #533728;
+  --room-floor: #88634548;
+  --room-silver-text: #c3c8cc;
+  --room-rail: #c2c6ca;
+  --room-trim: #b4bbc01d;
+  --room-shadow: #09060357;
+  --room-metal: linear-gradient(133deg, #d5d9dc, #92999f 35%, #e4e6e8 66%, #848b92);
+}
+
+html[data-theme] .spatial-studio .theme-toggle { background: var(--room-panel); color: var(--room-ink); border-color: var(--room-line); }

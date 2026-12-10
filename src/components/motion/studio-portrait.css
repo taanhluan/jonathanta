@@ -1,0 +1,84 @@
+.studio-portrait {
+  width: min(100%, 340px, 49svh);
+  margin: 0;
+  justify-self: center;
+}
+
+.studio-portrait-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  isolation: isolate;
+}
+
+.studio-portrait-back {
+  position: absolute;
+  inset: 19% 6% 3% 10%;
+  border: 1px solid var(--room-rail);
+  background: var(--room-metal);
+  transform: translate(10px, 12px);
+  box-shadow: 0 18px 36px var(--room-shadow);
+}
+
+.studio-portrait-light {
+  position: absolute;
+  inset: 15% 8% 5% 8%;
+  border: 1px solid var(--room-rail);
+  background: radial-gradient(ellipse at 42% 27%, #f2dfb9 0%, #b3a28d 53%, #76614f 100%);
+}
+
+html[data-theme='dark'] .studio-portrait-light {
+  background: radial-gradient(ellipse at 42% 27%, #ac8a67 0%, #654d3e 55%, #32241d 100%);
+}
+
+.studio-portrait-plinth {
+  position: absolute;
+  inset: auto 2% 0;
+  height: 10%;
+  clip-path: polygon(7% 0, 93% 0, 100% 75%, 100% 100%, 0 100%, 0 75%);
+  background: var(--room-metal);
+}
+
+.studio-portrait-plinth::after {
+  content: '';
+  position: absolute;
+  inset: 75% 0 0;
+  border-top: 1px solid #fff8e677;
+  background: linear-gradient(90deg, #79634c, #c9ac80 52%, #846a4e);
+}
+
+.studio-portrait-photo {
+  position: absolute;
+  inset: 3% 0 2.5%;
+  filter: drop-shadow(14px 10px 10px rgb(44 28 13 / .27));
+}
+
+.studio-portrait-mesh {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.studio-portrait-mesh[data-rendering] { opacity: 1; }
+.studio-portrait-mesh[data-rendering] + img { opacity: 0; }
+
+.studio-portrait-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.studio-portrait figcaption {
+  margin-top: 19px;
+  color: var(--room-muted);
+  font-size: 12px;
+  letter-spacing: .035em;
+}
+
+@media (max-width: 720px) {
+  .studio-portrait { width: min(100%, 272px); }
+}

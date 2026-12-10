@@ -52,6 +52,21 @@ export const trainingDomains = [
   },
 ];
 
+export const bankingExerciseDetails = [
+  { title: 'Kiểm tra hồ sơ', detail: 'Xác định dữ liệu bắt buộc và trạng thái của hồ sơ đang xử lý.' },
+  { title: 'Xử lý eKYC chưa thành công', detail: 'Làm rõ khi nào khách hàng có thể thử lại và khi nào cần chuyển hồ sơ cho nhân viên kiểm tra.' },
+  { title: 'Ghi nhận tài khoản', detail: 'Chốt điều kiện tạo tài khoản, dữ liệu gửi sang Core Banking và cách xử lý yêu cầu bị gửi lặp.' },
+];
+
+export const trainingAgentExercise = {
+  scenario: 'Giả sử khách hàng thường dừng ở bước eKYC. Dùng một bộ sự kiện ẩn danh giả lập để thử đề xuất cải tiến onboarding.',
+  steps: [
+    { title: 'Thu thập tín hiệu', detail: 'Chọn các sự kiện bắt đầu, thử lại và hoàn tất. Đối chiếu định nghĩa sự kiện trước khi giao cho agent.' },
+    { title: 'Phân tích hành vi', detail: 'Nhờ agent tìm bước có nhiều lượt dừng. Kiểm tra lỗi kỹ thuật và dữ liệu thiếu trước khi diễn giải.' },
+    { title: 'Đề xuất cải tiến', detail: 'Soạn đề xuất roadmap, ví dụ thử hướng dẫn chụp giấy tờ rõ hơn. BA và PO kiểm tra bằng chứng, tiêu chí đo và mức ưu tiên.' },
+  ],
+};
+
 export const trainingSteps = [
   { title: 'Hiểu bài toán', text: 'Bắt đầu bằng mục tiêu và vấn đề cần giải quyết, trước khi bàn về tính năng.', output: 'Problem statement', question: 'Vấn đề thực sự là gì? Ai đang gặp vấn đề đó?' },
   { title: 'Khai thác yêu cầu', text: 'Đặt câu hỏi, nhận diện stakeholder và làm rõ kỳ vọng cùng các ràng buộc.', output: 'Questions & requirements', question: 'Cần hỏi ai? Thông tin nào vẫn đang là giả định?' },
@@ -68,4 +83,4 @@ export const trainingFaqs = [
   { question: 'Thông tin đăng ký được gửi đi như thế nào?', answer: 'Form chỉ soạn nội dung email trên trình duyệt. Bạn có thể xem lại, sao chép hoặc mở ứng dụng email và tự bấm Gửi. Website không lưu thông tin đăng ký và không tự gửi email.' },
 ];
 
-export const marketing = `ĐÀO TẠO & MENTOR BUSINESS ANALYST TỪ FRESHER ĐẾN SENIOR\nChuyên lĩnh vực Ngân hàng – Dịch vụ tài chính – Bảo hiểm (BFSI)\n\nBạn muốn bắt đầu nghề BA trong ngành ngân hàng, đào sâu nghiệp vụ tài chính – bảo hiểm hoặc phát triển năng lực hướng tới Senior BA?\n\nMình là Tạ Anh Luận – Product Owner & Senior Business Analyst, nhận đào tạo và mentoring theo năng lực hiện tại và mục tiêu nghề nghiệp của từng bạn.\n\nBFSI là Banking, Financial Services and Insurance: Ngân hàng, Dịch vụ tài chính và Bảo hiểm. Kinh nghiệm của mình gắn với các dự án tại Migros Bank, BIC Bank, ABBank, JACCS, Home Credit và Amaris Consulting; cùng hoạt động giảng dạy domain Bank – Finance tại COLE.\n\n• Fresher: xây nền tảng BA, hiểu nghiệp vụ, thực hành khai thác yêu cầu và viết tài liệu.\n• Junior – Middle: phân tích quy trình đầu cuối, business rules, dữ liệu, API và tích hợp hệ thống.\n• Hướng tới Senior: rèn tư duy giải pháp, quản lý phạm vi, phản biện yêu cầu và dẫn dắt phân tích.\n\nCách học: Hiểu bài toán → Khai thác yêu cầu → Phân tích quy trình và dữ liệu → Tài liệu hóa → Đề xuất giải pháp.\n\nMục tiêu là giúp bạn hiểu nghiệp vụ, làm việc có phương pháp và từng bước đảm nhận các bài toán phức tạp hơn. Phát triển lên Senior cần cả kiến thức và trải nghiệm dự án.\n\nĐăng ký trao đổi lộ trình: https://taanhluan.github.io/jonathanta/#/dao-tao-ba\n\n#BusinessAnalyst #BFSI #BABanking #DaoTaoBA #MentorBA #SeniorBA`;
+export const marketing = `ĐÀO TẠO & MENTOR BUSINESS ANALYST TỪ FRESHER ĐẾN SENIOR\nTrọng tâm Ngân hàng, mở rộng sang Dịch vụ tài chính và Bảo hiểm (BFSI)\n\nBạn muốn học phân tích nghiệp vụ ngân hàng số, thanh toán, tín dụng và tích hợp Core Banking? Lộ trình phù hợp từ người mới đến BA muốn phát triển lên Senior.\n\nMình là Tạ Anh Luận – Product Owner & Senior Business Analyst, nhận đào tạo và mentoring theo năng lực hiện tại và mục tiêu nghề nghiệp của từng bạn.\n\nBFSI là Banking, Financial Services and Insurance: Ngân hàng, Dịch vụ tài chính và Bảo hiểm. Kinh nghiệm của mình gắn với các dự án tại Migros Bank, BIC Bank, ABBank, JACCS, Home Credit và Amaris Consulting; cùng hoạt động giảng dạy domain Bank – Finance tại COLE.\n\n• Fresher: xây nền tảng BA, hiểu nghiệp vụ, thực hành khai thác yêu cầu và viết tài liệu.\n• Junior – Middle: phân tích quy trình đầu cuối, business rules, dữ liệu, API và tích hợp hệ thống.\n• Hướng tới Senior: rèn tư duy giải pháp, quản lý phạm vi, phản biện yêu cầu và dẫn dắt phân tích.\n\nCách học: Hiểu bài toán → Khai thác yêu cầu → Phân tích quy trình và dữ liệu → Tài liệu hóa → Đề xuất giải pháp.\n\nMục tiêu là giúp bạn hiểu nghiệp vụ, làm việc có phương pháp và từng bước đảm nhận các bài toán phức tạp hơn. Phát triển lên Senior cần cả kiến thức và trải nghiệm dự án.\n\nĐăng ký trao đổi lộ trình: https://taanhluan.github.io/jonathanta/#/dao-tao-ba\n\n#BusinessAnalyst #BFSI #BABanking #DaoTaoBA #MentorBA #SeniorBA`;

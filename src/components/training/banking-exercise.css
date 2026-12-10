@@ -1,0 +1,158 @@
+.banking-exercise {
+  --exercise-stage: #241a15;
+  position: relative;
+  min-width: 0;
+  background: var(--room-panel);
+  border: 1px solid var(--room-line);
+  box-shadow: 0 16px 40px var(--room-shadow);
+}
+
+.banking-exercise-head { padding: 22px 25px 19px; }
+.banking-exercise-head span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--room-accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font-weight: 650;
+}
+.training-page .banking-exercise-head h2 { font-size: clamp(24px, 2.3vw, 34px); }
+
+.banking-exercise-stage {
+  position: relative;
+  height: clamp(168px, 20vw, 248px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 660px;
+  color: #f7eddf;
+  background: radial-gradient(ellipse at 56% 28%, #60422c, transparent 68%), var(--exercise-stage);
+}
+.banking-exercise-grid {
+  position: absolute;
+  inset: 24% -35% -170%;
+  transform: rotateX(61deg);
+  transform-origin: center 10%;
+  background:
+    repeating-linear-gradient(90deg, #ddbc8d28 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, #ddbc8d28 0 1px, transparent 1px 46px);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+.banking-exercise-channel {
+  position: relative;
+  width: 88%;
+  min-height: 100px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  perspective: 620px;
+}
+.banking-exercise-channel::before {
+  content: '';
+  position: absolute;
+  inset: auto 12% 35%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #ccaa6f99 0 7px, transparent 7px 14px);
+}
+.banking-exercise-module {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 124px;
+  --block-top: var(--room-metal);
+  --block-front: #8a8175;
+  --block-side: #615952;
+  --block-ink: #37322d;
+}
+.banking-exercise-module[data-active='true'] {
+  --block-top: var(--room-gold);
+  --block-front: #9a6d3b;
+  --block-side: #805631;
+  --block-ink: #50321b;
+}
+.banking-exercise-object {
+  position: relative;
+  width: clamp(38px, 6vw, 82px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(53deg) rotateZ(-25deg) translateZ(0);
+  transition: transform 350ms cubic-bezier(.22, .61, .36, 1);
+}
+.banking-exercise-module[data-active='true'] .banking-exercise-object {
+  transform: rotateX(53deg) rotateZ(-25deg) translateZ(28px);
+}
+.banking-exercise-object::before,
+.banking-exercise-object::after {
+  content: '';
+  position: absolute;
+  display: block;
+  border: 1px solid #f3d7ad55;
+}
+.banking-exercise-object::before {
+  inset: 100% 0 auto;
+  height: 13px;
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  background: var(--block-front);
+}
+.banking-exercise-object::after {
+  inset: 0 0 0 auto;
+  width: 13px;
+  transform-origin: right center;
+  transform: rotateY(90deg);
+  background: var(--block-side);
+}
+.banking-exercise-top {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff3d8aa;
+  background: var(--block-top);
+  color: var(--block-ink);
+}
+.banking-exercise-top svg { width: 42%; height: 42%; }
+.banking-exercise-index {
+  position: absolute;
+  inset: auto auto 0;
+  color: #f0dcbf;
+  font-size: 10px;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.banking-exercise-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.banking-exercise-controls button {
+  min-height: 48px;
+  padding: 10px 7px;
+  border: 0;
+  border-right: 1px solid var(--room-line);
+  border-bottom: 1px solid var(--room-line);
+  background: transparent;
+  color: var(--room-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.banking-exercise-controls button:last-child { border-right: 0; }
+.banking-exercise-controls button[aria-pressed='true'] {
+  background: var(--training-selected);
+  color: var(--room-ink);
+  box-shadow: inset 0 -2px var(--room-accent);
+}
+.banking-exercise-controls button:focus-visible { outline-offset: -5px; }
+.banking-exercise-detail { min-height: 111px; padding: 14px 25px 17px; }
+.banking-exercise-detail strong { color: var(--room-ink); font-size: 14px; }
+.training-page .banking-exercise-detail p { margin: 5px 0 0; font-size: 13px; line-height: 1.55; }
+
+@media (max-width: 540px) {
+  .banking-exercise-head { padding: 17px 17px 15px; }
+  .banking-exercise-object { width: 54px; }
+  .banking-exercise-controls button { font-size: 11px; }
+  .banking-exercise-detail { padding-inline: 17px; min-height: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banking-exercise-object { transition: none; }
+}

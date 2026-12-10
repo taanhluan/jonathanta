@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Check, Copy, Layers3, Workflow, FileCheck2, Sparkles, Mail, ChevronDown, Landmark, ShieldCheck, Wallet, CheckCheck } from 'lucide-react';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Check, Copy, Layers3, Sparkles, Mail, ChevronDown, Landmark, ShieldCheck, Wallet, CheckCheck } from 'lucide-react';
 import { contactData } from './data/portfolioData';
-import { trainingTracks, trainingDomains, trainingSteps, trainingFaqs, marketing } from './data/trainingContent';
-import CursorGlow from './components/motion/CursorGlow';
+import { trainingTracks, trainingDomains, trainingSteps, trainingFaqs, trainingAgentExercise, marketing } from './data/trainingContent';
+import ThemeToggle from './components/ThemeToggle';
+import BankingExercise from './components/training/BankingExercise';
 import TrainingBrands from './components/training/TrainingBrands';
 import { TrainingEvidence, TrainingFeedback } from './components/training/TrainingExperience';
 import './training.css';
@@ -43,35 +44,30 @@ export default function TrainingPage() {
     requestAnimationFrame(() => goTo('training-email-preview'));
   }
   return <div className="training-page" lang="vi">
-    <CursorGlow scope=".training-page"/>
     <a className="training-skip" href="#/dao-tao-ba" onClick={event => { event.preventDefault(); goTo('training-content'); }}>Đi đến nội dung</a>
     <header className="training-nav">
-      <a className="training-brand" href="#intro" aria-label="Tạ Anh Luận — về portfolio">TAL<span>.</span><small>BA / MENTORING</small></a>
+      <a className="training-brand" href="#intro" aria-label="Tạ Anh Luận — về portfolio"><strong>Tạ Anh Luận</strong><small>BA Mentoring</small></a>
       <nav aria-label="Điều hướng đào tạo BA">
         <button onClick={() => goTo('training-roadmap')}>Lộ trình</button>
         <button onClick={() => goTo('training-lab')}>Cách học</button>
         <button onClick={() => goTo('training-mentor')}>Mentor</button>
         <button onClick={() => goTo('training-feedback')}>Học viên</button>
       </nav>
-      <button className="training-btn small primary" onClick={() => goTo('training-register')}>Trao đổi lộ trình <ArrowUpRight size={16}/></button>
+      <div className="training-nav-actions">
+        <button className="training-btn small primary" onClick={() => goTo('training-register')}>Trao đổi lộ trình</button>
+        <ThemeToggle/>
+      </div>
     </header>
     <main id="training-content" tabIndex={-1}>
       <section className="training-hero training-shell" aria-labelledby="training-title">
         <div className="training-hero-copy">
-          <p className="training-eyebrow"><span className="training-signal"/> BUSINESS ANALYST · BFSI</p>
-          <h1 id="training-title">Hiểu nghiệp vụ.<br/>Vững nghề BA.<br/><em>Tiến xa hơn.</em></h1>
-          <p className="training-lede">Từ yêu cầu mơ hồ đến giải pháp rõ ràng. Đào tạo & mentoring BA trong <strong>Ngân hàng, Tài chính và Bảo hiểm</strong>, bắt đầu từ chính năng lực của bạn.</p>
-          <div className="training-actions"><button className="training-btn primary" onClick={() => goTo('training-roadmap')}>Tìm lộ trình của bạn <ArrowUpRight size={18}/></button><button className="training-text-link" onClick={() => goTo('training-lab')}>Khám phá cách học <ArrowRight size={16}/></button></div>
+          <p className="training-eyebrow">BANKING · BA MENTORING</p>
+          <h1 id="training-title">Thực hành BA<br/><em>ngành Ngân hàng.</em></h1>
+          <p className="training-lede">Rèn kỹ năng phân tích ngân hàng số, thanh toán và tín dụng qua tình huống thực hành. Xây nền tảng để làm việc với cả dịch vụ tài chính và bảo hiểm.</p>
+          <div className="training-actions"><button className="training-btn primary" onClick={() => goTo('training-roadmap')}>Xem lộ trình học</button><button className="training-text-link" onClick={() => goTo('training-lab')}>Khám phá cách học <ArrowRight size={16}/></button></div>
           <p className="training-subtle">Fresher → Junior → Middle → Hướng tới Senior</p>
         </div>
-        <div className="training-hero-visual">
-          <div className="training-orbit orbit-one" aria-hidden="true"/><div className="training-orbit orbit-two" aria-hidden="true"/>
-          <div className="training-visual-label"><span className="training-signal"/> BUSINESS → CLARITY</div>
-          <figure className="training-portrait"><img src={`${import.meta.env.BASE_URL}ta-anh-luan-avatar.jpg`} alt="Tạ Anh Luận, mentor Business Analyst" width={480} height={580}/><figcaption><small>NGƯỜI ĐỒNG HÀNH CỦA BẠN</small><strong>Tạ Anh Luận</strong><span>Product Owner & Senior Business Analyst</span></figcaption></figure>
-          <div className="training-float float-requirement"><Workflow size={19}/><div><small>01 / BUSINESS</small><strong>Đúng câu hỏi.</strong></div><Check size={14}/></div>
-          <div className="training-float float-solution"><FileCheck2 size={19}/><div><small>02 / DELIVERY</small><strong>Rõ giải pháp.</strong></div><span className="training-signal"/></div>
-          <div className="training-visual-foot"><span>THINK DEEPER.</span><span>BUILD WITH CLARITY. ↗</span></div>
-        </div>
+        <BankingExercise/>
       </section>
       <TrainingBrands/>
 
@@ -86,17 +82,30 @@ export default function TrainingPage() {
       </section>
 
       <section id="training-lab" tabIndex={-1} className="training-section training-lab" aria-labelledby="lab-heading"><div className="training-shell">
-        <div className="training-section-heading"><div><p className="training-eyebrow">02 / HỌC QUA BÀI TOÁN</p><h2 id="lab-heading">Nghiệp vụ có ngữ cảnh.<br/><em>Phân tích có chiều sâu.</em></h2></div><p>BFSI là Banking, Financial Services & Insurance. Khám phá một tình huống minh họa trong từng lĩnh vực.</p></div>
+        <div className="training-section-heading"><div><p className="training-eyebrow">02 / HỌC QUA BÀI TOÁN</p><h2 id="lab-heading">Nghiệp vụ có ngữ cảnh.<br/><em>Phân tích có chiều sâu.</em></h2></div><p>Bắt đầu với ngân hàng số, rồi thử áp dụng cách phân tích vào dịch vụ tài chính và bảo hiểm.</p></div>
         <div className="training-domain-picker" role="group" aria-label="Chọn lĩnh vực tình huống">{trainingDomains.map((item, index) => { const Icon = [Landmark, Wallet, ShieldCheck][index]; return <button key={item.en} aria-pressed={domain === index} aria-controls="training-case-detail" onClick={() => setDomain(index)}><Icon size={19}/>{item.label}</button>; })}</div>
         <div className="training-case-panel" id="training-case-detail" aria-live="polite" aria-atomic="true">
           <div className="training-case-scenario"><p className="training-eyebrow">{selectedDomain.en} / TÌNH HUỐNG MINH HỌA</p><h3>{selectedDomain.title}</h3><p>{selectedDomain.scenario}</p><div className="training-case-flow">{selectedDomain.flow.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong>{index < 2 && <ArrowRight size={15}/>}</div>)}</div><p className="training-note">Phạm vi domain: {selectedDomain.description}</p></div>
           <div className="training-case-analysis"><p className="training-eyebrow"><Sparkles size={15}/> TƯ DUY CỦA NGƯỜI BA</p><ol>{selectedDomain.questions.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ol><div className="training-output"><small>ĐẦU RA PHÂN TÍCH GỢI Ý</small><p>{selectedDomain.output}</p></div></div>
         </div>
+        <section className="training-agent-exercise" aria-labelledby="training-agent-heading">
+          <div>
+            <p className="training-eyebrow">AGENTIC AI / BÀI TẬP MINH HỌA</p>
+            <h3 id="training-agent-heading">Từ hành vi sử dụng đến đề xuất roadmap</h3>
+            <p>{trainingAgentExercise.scenario}</p>
+          </div>
+          <ol>
+            {trainingAgentExercise.steps.map((item, index) => <li key={item.title}>
+              <span aria-hidden="true">0{index + 1}</span>
+              <div><strong>{item.title}</strong><p>{item.detail}</p></div>
+            </li>)}
+          </ol>
+        </section>
         <div className="training-method-heading"><h3>Một phương pháp.<br/>Đi từ gốc của vấn đề.</h3><p>Thực hành tình huống, trao đổi cách xử lý và nhận phản hồi cụ thể trong từng bước phân tích.</p></div>
         <div className="training-method"><div className="training-method-steps" role="group" aria-label="Khám phá từng bước học">{trainingSteps.map((item, index) => <button key={item.title} aria-pressed={step === index} aria-controls="training-step-detail" onClick={() => setStep(index)}><span>0{index + 1}</span>{item.title}<ArrowUpRight size={16}/></button>)}</div><div id="training-step-detail" className="training-method-detail" aria-live="polite" aria-atomic="true"><span className="training-step-number" aria-hidden="true">0{step + 1}</span><p className="training-eyebrow">{selectedStep.output}</p><h3>“{selectedStep.question}”</h3><p>{selectedStep.text}</p></div></div>
       </div></section>
 
-      <section id="training-mentor" tabIndex={-1} className="training-section training-shell training-mentor" aria-labelledby="mentor-heading"><div className="training-mentor-id"><img loading="lazy" src={`${import.meta.env.BASE_URL}ta-anh-luan-avatar.jpg`} alt="Tạ Anh Luận" width={96} height={112}/><div><p className="training-eyebrow">NGƯỜI ĐỒNG HÀNH</p><strong>Tạ Anh Luận</strong><p>Product Owner &<br/>Senior Business Analyst</p></div></div><div><p className="training-eyebrow">03 / TỪ DỰ ÁN ĐẾN BÀI HỌC</p><h2 id="mentor-heading">Kinh nghiệm thực tế.<br/><em>Góc nhìn để cùng trao đổi.</em></h2><p>Kinh nghiệm dự án tại Migros Bank, BIC Bank, ABBank, JACCS, Home Credit và Amaris Consulting — từ ngân hàng số, tín dụng, thẻ, thanh toán đến tài chính – bảo hiểm.</p><p>Tham gia giảng dạy domain Bank – Finance trong chương trình Bootcamp Business Analyst Domain tại COLE.</p><a className="training-text-link" href="https://cole.vn/giang-vien?page=2" target="_blank" rel="noreferrer">Xem hồ sơ giảng viên tại COLE <ArrowUpRight size={17}/></a></div></section>
+      <section id="training-mentor" tabIndex={-1} className="training-section training-shell training-mentor" aria-labelledby="mentor-heading"><div className="training-mentor-id"><img loading="lazy" src={`${import.meta.env.BASE_URL}ta-anh-luan-avatar.jpg`} alt="Tạ Anh Luận" width={96} height={112}/><div><p className="training-eyebrow">NGƯỜI ĐỒNG HÀNH</p><strong>Tạ Anh Luận</strong><p>Product Owner &<br/>Senior Business Analyst</p></div></div><div><p className="training-eyebrow">03 / TỪ DỰ ÁN ĐẾN BÀI HỌC</p><h2 id="mentor-heading">Kinh nghiệm thực tế.<br/><em>Góc nhìn để cùng trao đổi.</em></h2><p>Kinh nghiệm ngân hàng số tại Migros Bank, BIC Bank và ABBank, với các bài toán thanh toán, eKYC, tín dụng và tích hợp hệ thống. Kinh nghiệm BFSI còn bao gồm tài chính tiêu dùng tại JACCS, Home Credit và bảo hiểm tại Amaris Consulting.</p><p>Tham gia giảng dạy domain Bank – Finance trong chương trình Bootcamp Business Analyst Domain tại COLE.</p><a className="training-text-link" href="https://cole.vn/giang-vien?page=2" target="_blank" rel="noreferrer">Xem hồ sơ giảng viên tại COLE <ArrowUpRight size={17}/></a></div></section>
 
       <TrainingEvidence/>
       <TrainingFeedback/>
@@ -116,6 +125,6 @@ export default function TrainingPage() {
       </section>
       <div className="training-shell training-share"><details><summary><span><Copy size={16}/> Giới thiệu chương trình với bạn bè</span><ChevronDown size={18}/></summary><article>{marketing.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article><button className="training-text-link" onClick={() => copy(marketing, 'marketing')}><Copy size={16}/>{copied === 'marketing' ? 'Đã sao chép bài giới thiệu' : 'Sao chép bài giới thiệu'}</button><p role="status">{copyError === 'marketing' ? 'Bạn có thể chọn và sao chép trực tiếp bài viết phía trên.' : copied === 'marketing' ? 'Đã sao chép bài giới thiệu.' : ''}</p></details></div>
     </main>
-    <footer className="training-footer training-shell"><a href="#intro"><ArrowLeft size={16}/> Về portfolio</a><span>© {new Date().getFullYear()} Tạ Anh Luận</span><span>HUMAN THINKING. PRODUCT IMPACT.</span></footer>
+    <footer className="training-footer training-shell"><a href="#intro"><ArrowLeft size={16}/> Về portfolio</a><span>© {new Date().getFullYear()} Tạ Anh Luận</span></footer>
   </div>;
 }

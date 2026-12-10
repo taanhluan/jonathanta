@@ -1,0 +1,245 @@
+.room-exhibit.banking-practice {
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  gap: clamp(33px, 5vw, 80px);
+}
+
+.room-exhibit.banking-practice h2 { font-size: clamp(46px, 5.1vw, 75px); }
+.practice-intro { max-width: 32ch; margin: 10px 0 0; }
+.banking-practice p.practice-breadth {
+  width: fit-content;
+  margin: 25px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--room-line);
+  font-size: 13px;
+}
+.practice-breadth strong { color: var(--room-ink); font-weight: 650; }
+
+.practice-workbench {
+  min-width: 0;
+  border: 1px solid var(--room-line);
+  background: var(--room-panel);
+  box-shadow: 0 16px 38px var(--room-shadow);
+}
+
+.practice-scene {
+  position: relative;
+  height: clamp(192px, 28svh, 263px);
+  overflow: clip;
+  perspective: 680px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 46% 17%, #51402f, #2a211b 68%, #221915);
+  border-bottom: 1px solid var(--room-line);
+}
+
+.practice-grid {
+  position: absolute;
+  inset: 30% -30% -55%;
+  transform: rotateX(55deg);
+  background: repeating-linear-gradient(90deg, #ceaf8427 0 1px, transparent 1px 31px), repeating-linear-gradient(0deg, #ceaf8427 0 1px, transparent 1px 31px);
+  mask-image: radial-gradient(ellipse at 50% 40%, black 18%, transparent 60%);
+}
+
+.practice-stack {
+  position: absolute;
+  top: 74%;
+  left: 51%;
+  width: min(52%, 255px);
+  height: clamp(50px, 9svh, 85px);
+  transform: translate(-50%, -50%) rotateX(54deg) rotateZ(-17deg);
+  transform-style: preserve-3d;
+}
+
+.practice-base {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid #c9a8797a;
+  background: linear-gradient(160deg, #685642, #352820);
+  box-shadow: 0 11px 32px #150e0bd6, inset 0 0 0 3px #1d16135e;
+}
+
+.practice-layer {
+  --practice-reveal: 1;
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--practice-slide) * (1 - var(--practice-reveal))), 0, calc(var(--practice-z) + var(--practice-open) * var(--practice-reveal)));
+  transform-style: preserve-3d;
+}
+
+.practice-layer-domain {
+  --practice-z: 4px;
+  --practice-open: 18px;
+  --practice-slide: -18px;
+  --practice-face: linear-gradient(150deg, #a79f8f, #756f60 80%);
+  --practice-side: #5b5244;
+  --practice-mark: #f5ead3;
+}
+
+.practice-layer-decisions {
+  --practice-z: 10px;
+  --practice-open: 65px;
+  --practice-slide: -9px;
+  --practice-face: linear-gradient(150deg, #eed0a0, #a67845 85%);
+  --practice-side: #7e5a38;
+  --practice-mark: #4b3524;
+}
+
+.practice-layer-delivery {
+  --practice-z: 16px;
+  --practice-open: 112px;
+  --practice-slide: 8px;
+  --practice-face: linear-gradient(153deg, #e2e4e2, #a4aaac 51%, #cdd1d1 83%, #90979a);
+  --practice-side: #626c71;
+  --practice-mark: #333c41;
+}
+
+.banking-practice .practice-surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 1px solid #fff8;
+  border-radius: 0;
+  background: var(--practice-face);
+  color: var(--practice-mark);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 3px #2e24151e;
+}
+
+.practice-surface::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+  border: 1px solid #29201d63;
+  background: var(--practice-side);
+}
+
+.practice-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: 7px;
+  transform: rotateY(90deg);
+  transform-origin: left;
+  background: var(--practice-side);
+  box-shadow: inset 0 0 0 20px #19130f30;
+}
+
+.practice-layer[data-active='true'] .practice-surface {
+  outline: 1px solid #fff1bf;
+  outline-offset: 1px;
+}
+
+.practice-edge-label {
+  position: absolute;
+  top: 50%;
+  right: 7%;
+  transform: translateY(-50%);
+  color: var(--practice-mark);
+  font: 650 clamp(13px, 1.65vw, 23px)/1 'Avenir Next', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-drawing {
+  position: absolute;
+  inset: 18% 24% 18% 8%;
+  display: flex;
+  align-items: center;
+  gap: 10%;
+  color: var(--practice-mark);
+}
+
+.practice-drawing i {
+  display: block;
+  position: relative;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.practice-drawing-domain i { width: 26%; height: 63%; }
+.practice-drawing-domain i:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 42%;
+  border-top: 1px solid currentColor;
+}
+
+.practice-drawing-decisions {
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 15%;
+}
+.practice-drawing-decisions i { width: 100%; height: 10%; }
+.practice-drawing-decisions i:nth-child(2) { width: 78%; }
+.practice-drawing-decisions i:nth-child(3) { width: 62%; }
+.practice-drawing-delivery i { flex: 1; height: 75%; }
+.practice-drawing-delivery i::before {
+  content: '';
+  position: absolute;
+  inset: 21%;
+  background: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 5px);
+}
+.practice-drawing-delivery i:last-child { height: 75%; border-style: dashed; }
+
+.practice-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.banking-practice .practice-tabs button {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 57px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--room-line);
+  background: transparent;
+  color: var(--room-muted);
+  text-align: start;
+  font-size: 12px;
+  font-weight: 600;
+}
+.banking-practice .practice-tabs button + button { border-left: 1px solid var(--room-line); }
+.banking-practice .practice-tabs button[aria-selected='true'] {
+  color: var(--room-ink);
+  background: color-mix(in srgb, var(--room-accent) 10%, var(--room-panel));
+  box-shadow: inset 0 -2px var(--room-accent);
+}
+.banking-practice .practice-tabs button:focus-visible { outline-offset: -4px; }
+.practice-tabs span { color: var(--room-accent); font-size: 10px; font-variant-numeric: tabular-nums; }
+
+.practice-panels { display: grid; }
+.practice-panel { grid-area: 1 / 1; padding: 14px 16px 16px; }
+.practice-panel[hidden] { display: block; visibility: hidden; }
+.practice-panel h3 { margin: 0 0 4px; color: var(--room-ink); font-size: 15px; font-weight: 700; }
+.practice-panel p { margin: 0; font-size: 13px; }
+.practice-panel .practice-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--room-line);
+  font-size: 12px;
+}
+.practice-example strong { color: var(--room-ink); }
+
+@media (max-height: 730px) and (min-width: 721px) {
+  .practice-scene { height: 173px; }
+  .practice-stack { top: 75%; height: 58px; }
+  .practice-layer-delivery { --practice-open: 89px; }
+  .practice-layer-decisions { --practice-open: 50px; }
+}
+
+@media (max-width: 720px) {
+  .room-exhibit.banking-practice { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .room-exhibit.banking-practice h2 { font-size: clamp(42px, 11vw, 54px); }
+  .banking-practice .room-lede { font-size: 17px; }
+  .banking-practice p.practice-breadth { margin-top: 16px; }
+  .practice-scene { height: 200px; }
+  .practice-layer-delivery { --practice-open: 100px; }
+  .practice-edge-label { font-size: 17px; }
+}
