@@ -186,3 +186,24 @@ Verification: build and diff checks passed. Runtime handler checks cover all quo
 `TrainingBrands.tsx` replaces six plain names under the training hero with locally hosted real logos. Source/provenance is recorded in `docs/TRAINING-LOGO-SOURCES.md`. Migros Bank uses its official inline desktop SVG; ABBank Vietnam, JACCS Vietnam, Home Credit Vietnam and COLE assets come directly from official headers/footers. BIC Bank Cambodia's historical mark was extracted from an official Cambodia IP trademark gazette, avoiding BIC Insurance/BIDC/BIC Laos confusion. Its successor iBank is the current destination link. No logo was generated or redrawn.
 
 Dark-strip presentation uses monochrome CSS with increased opacity on hover. Preserve intrinsic ratios and optically balanced per-brand widths rather than stretching marks to a common rectangle. BIC's opaque white background uses inverted grayscale and screen blending; the other files preserve alpha. Six columns desktop / three columns under 800px; each brand is a link with image alternative and failed-image text fallback. Build and asset/XML checks passed; raster assets inspected locally.
+
+
+## Layout and navigation repair — 2026-11-20
+
+The recruiter introduction had an absolutely positioned card competing with absolute footer links. The hero now uses normal grid flow for its card and auxiliary links; only decorative layers and corner controls are absolute. It has natural height with a viewport minimum, removing unnecessary intro pinning while preserving the independent pinned career stage. Header active state uses a scroll-position reading line rather than intersection ratios, which are unreliable for the long career section. Portfolio hashes explicitly align the destination, including initial and cross-route navigation.
+
+Verified with Chrome: 1440/1024/390px hero has no card/link overlap or horizontal page overflow; Experience CTA aligns the section and active menu; all 12 career milestones reached; BA training route mounts; no page JavaScript errors. TypeScript/Vite build and diff whitespace checks passed. Preserved ferrofluid, light/dark themes, career pinning and training content.
+
+
+## Single navigation and header refinement — 2026-11-20
+
+User reported duplicate navigation below the hero. Removed the hero's `.cinematic-bottom` menu and redundant identity link. `src/components/layout/PortfolioHeader.tsx` and `portfolio-header.css` now own the sole portfolio navigation, independent of accumulated `.site-header` overrides. A floating, bounded glass header groups identity, section links, BA Mentoring and email. The selected reading section uses `aria-current` and a bordered tab. Below 1100px the same nav becomes a button-controlled disclosure (no duplicated mobile links), with Escape/focus return, outside-pointer/focus dismissal and close on navigation/desktop resize. Hero remains dark; the header follows the light palette on reading sections. Training keeps its separate header.
+
+Verified in Chrome at 1440/1150/1024/768/390/320px: no header/page horizontal overflow, responsive nav visibility, Escape restores focus, outside click dismisses, Experience navigation and active state work, mentoring opens its route, no JS page errors. Desktop, expanded mobile and light-mode screenshots inspected. Production build and diff checks passed.
+
+
+## Downloadable CV refresh — 2026-11-20
+
+Replaced the outdated seven-page TopCV PDF with a two-page English CV: Arial with embedded Unicode glyphs; single-column layout; navy/teal hierarchy; concise role descriptions; updated Datum, Dai-ichi Life and Axon dates from portfolio facts; all 12 roles retained (early freelance work summarized). Added teaching/mentoring, education and selected credentials. The original phone/email were retained, city replaces the full street address. No new achievement metrics or qualification claims were invented. Exam preparation and BA training remain labeled as development, not PMP/CBAP certification.
+
+`content/cv.json` is editable content; `scripts/generate_cv.py` renders `public/Ta-Anh-Luan-CV.pdf` using ReportLab. `cvData` owns the base-aware/versioned URL shared by both download buttons. Regenerate, render both pages, verify text/links and bump the version query when changing the PDF. Verified: two pages; Unicode name; all 12 roles; five clickable links; text stays inside page bounds; rendered both pages; browser Download CV yields exact PDF bytes and expected filename; production build and diff checks pass.

@@ -17,6 +17,12 @@ import {
   UsersRound,
 } from "lucide-react";
 
+export const cvData = {
+  href: `${import.meta.env.BASE_URL}Ta-Anh-Luan-CV.pdf?v=20261210`,
+  filename: "Ta-Anh-Luan-CV.pdf",
+  pages: 2,
+};
+
 export const sections = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
@@ -32,8 +38,8 @@ export const sections = [
 export const heroData = {
   name: "Ta Anh Luan",
   nativeName: "Tạ Anh Luận",
-  title: "Principal Business Analyst | Product Owner",
-  openingLabel: "Principal BA Leadership | Banking & Digital Transformation",
+  title: "Lead Business Analyst | Product Owner",
+  openingLabel: "Lead Business Analyst | Banking & Digital Transformation",
   statement:
     "I help transform complex banking requirements, operational realities, and stakeholder priorities into digital product outcomes that are clear, credible, and delivery-ready.",
   sceneTitle: "Business clarity, product direction, and delivery confidence in high-trust environments.",
@@ -48,12 +54,12 @@ export const heroData = {
   portrait: {
     src: "ta-anh-luan-avatar.jpg",
     alt: "Ta Anh Luan portrait",
-    caption: "Principal BA / Product Owner with BFSI delivery and digital banking experience.",
+    caption: "Lead Business Analyst / Product Owner with BFSI delivery and digital banking experience.",
   },
   ctas: [
     { label: "View Experience", href: "#experience", primary: true },
     { label: "Contact Me", href: "#contact", primary: false },
-    { label: "Download CV", href: "Ta-Anh-Luan-CV.pdf", primary: false, download: true },
+    { label: "Download CV", href: cvData.href, primary: false, download: true },
   ],
   operatingLens: [
     "Translates complex business requirements into structured product direction.",
@@ -88,8 +94,8 @@ export const aboutData = {
   eyebrow: "Working approach",
   title: "Product ownership and business analysis for banking.",
   paragraphs: [
-    "I connect banking stakeholders and delivery teams around customer journeys, business rules and system constraints. My work spans digital banking, payments, lending, eKYC and integrations with core banking platforms.",
-    "I turn those inputs into backlog priorities, testable requirements and release decisions. Experience in consumer finance and insurance helps me handle regulated workflows across BFSI.",
+    "As a Lead Business Analyst and Product Owner, I connect banking stakeholders and delivery teams around customer journeys, business rules and system constraints.",
+    "My work spans corporate digital banking, payments, lending, eKYC, AML and core banking integration, with additional experience in consumer finance and insurance.",
     "I also work with Agentic AI workflows that collect customer usage signals, analyze behavior and propose changes to the product roadmap. Product owners can then review the evidence and decide what to validate.",
   ],
   pillars: [
@@ -129,12 +135,36 @@ type CareerExperience = {
 // Career details are drawn from the existing portfolio and public CV.
 export const experiences: CareerExperience[] = [
   {
+    company: "Datum Consulting",
+    role: "Lead Business Analyst | Product Owner",
+    period: "November 2025 - Present",
+    location: "Vietnam | Hybrid",
+    summary: "Business analysis and product ownership for banking transformation, connecting stakeholder priorities with clear requirements and delivery planning.",
+    responsibilities: [
+      "Clarify business needs, scope, dependencies, and acceptance expectations with stakeholders and delivery teams.",
+      "Shape and prioritize product backlogs to support implementation decisions.",
+      "Support BA development through mentoring, practical training, and knowledge sharing.",
+    ],
+  },
+  {
+    company: "Dai-ichi Life Vietnam",
+    brand: { name: "Dai-ichi Life Vietnam", file: "daiichi-life.svg" },
+    role: "Senior Business Analyst",
+    period: "July 2025 - December 2025",
+    location: "Vietnam",
+    summary: "Business analysis in insurance, with a focus on analysis planning, operational understanding, and stakeholder requirements.",
+    responsibilities: [
+      "Support business analysis planning and requirements clarification.",
+      "Analyze operational needs and communicate requirements with stakeholders.",
+    ],
+  },
+  {
     company: "Axon Active Vietnam",
     brand: { name: "Axon Active Vietnam", file: "axon.webp", onDark: true },
     client: { name: "Migros Bank", file: "migros-bank.svg" },
     result: "The cross-functional team delivered digital banking features and enhancements for Migros Bank.",
     role: "Product Owner",
-    period: "October 2024 - Now",
+    period: "November 2024 - June 2025",
     location: "Vietnam | Migros Bank (Switzerland)",
     summary:
       "Contributed to digital banking product initiatives for Migros Bank in Switzerland, helping connect business intent with delivery execution in a regulated, high-trust environment.",
@@ -289,58 +319,11 @@ export const experiences: CareerExperience[] = [
   },
 ];
 
-export const experienceSceneEntries = [
-  {
-    company: "Axon Active Viet Nam",
-    role: "Product Owner",
-    period: "October 2024 - Now",
-  },
-  {
-    company: "BIC Bank Cambodia",
-    role: "Senior Business Analyst / Product Owner",
-    period: "October 2023 - October 2024",
-  },
-  {
-    company: "Xebia Group - ABBank Project",
-    role: "Senior Business Analyst",
-    period: "November 2022 - October 2023",
-  },
-  {
-    company: "FPT Software",
-    role: "Project Manager - Scrum Master",
-    period: "April 2022 - November 2022",
-  },
-  {
-    company: "Amaris Consulting - Mantu Group",
-    role: "Senior Business Analyst - Scrum Master",
-    period: "January 2021 - April 2022",
-  },
-  {
-    company: "JACCS Financial Group",
-    role: "Senior Business Analyst",
-    period: "August 2020 - January 2021",
-  },
-  {
-    company: "Innotech",
-    role: "Senior Business Analyst",
-    period: "May 2020 - August 2020",
-  },
-  {
-    company: "Home Credit",
-    role: "Project Coordinator / Business Analyst",
-    period: "June 2018 - May 2020",
-  },
-  {
-    company: "Maersk Line",
-    role: "Technical Support",
-    period: "April 2017 - June 2018",
-  },
-  {
-    company: "Freelancer",
-    role: "Freelancer",
-    period: "2014 - 2016",
-  },
-] as const;
+export const experienceSceneEntries = experiences.map(({ company, role, period }) => ({
+  company,
+  role,
+  period,
+}));
 
 // Evidence: the BIC Bank Cambodia entry in public/Ta-Anh-Luan-CV.pdf.
 export const featuredBankingCase = {
@@ -412,6 +395,8 @@ export const expertiseAreas = [
 
 export const learningData = {
   certifications: [
+    { title: "Professional Scrum Product Owner I (PSPO I)", meta: "Issued December 2024" },
+    { title: "Advanced Business Analysis", meta: "35 IIBA PDUs · Training completed January 2025" },
     { title: "TOEIC Certificate", meta: "Score 800 | 2014" },
     { title: "PMP Exam Prep Seminar", meta: "2022" },
     {

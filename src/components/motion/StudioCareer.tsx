@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { aboutData, experiences } from '../../data/portfolioData';
+import { aboutData, cvData, experiences } from '../../data/portfolioData';
 import './studio-career.css';
 
 function CareerLogo({ file, onDark = false }: { file: string; onDark?: boolean }) {
@@ -26,14 +26,14 @@ export default function StudioCareer() {
     <div className="room-document studio-career" role="region" aria-labelledby="studio-career-heading" tabIndex={0}>
       <div className="studio-career-heading">
         <h3 id="studio-career-heading">Career experience</h3>
-        <a href={`${import.meta.env.BASE_URL}Ta-Anh-Luan-CV.pdf`} target="_blank" rel="noreferrer">View CV</a>
+        <a href={cvData.href} target="_blank" rel="noreferrer">View CV</a>
       </div>
       {experiences.map(experience => (
         <details key={experience.company} name="studio-career-role" className="studio-career-role">
           <summary>
             {experience.brand && <CareerLogo {...experience.brand}/>}
             <span className="studio-career-title">
-              <strong>{experience.brand?.name ?? 'Independent practice'}</strong>
+              <strong>{experience.brand?.name ?? experience.company}</strong>
               <span>{experience.role} · {experience.period}</span>
             </span>
             <span className="studio-career-toggle" aria-hidden="true"/>

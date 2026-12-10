@@ -201,5 +201,3 @@
   .room-exhibit :is(h1, h2) { font-size: clamp(37px, 10vw, 53px); }
   .room-end-mark { display: none; }
 }
-
-

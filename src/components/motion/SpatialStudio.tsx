@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { contactData } from '../../data/portfolioData';
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { contactData, cvData } from '../../data/portfolioData';
 import ThemeToggle from '../ThemeToggle';
 import SelectedWork from './SelectedWork';
 import BankingPractice from './BankingPractice';
@@ -10,6 +10,13 @@ import './spatial-studio.css';
 import './studio-palette.css';
 
 const stops = ['Identity', 'Perspective', 'Selected work', 'Banking practice', 'Conversation'];
+const roomHashes = [
+  ['intro', 'profile', 'studio-identity'],
+  ['experience', 'studio-perspective'],
+  ['work', 'studio-work'],
+  ['expertise', 'studio-practice'],
+  ['contact', 'studio-conversation'],
+];
 const readingQuery = '(prefers-reduced-motion: reduce), (max-width: 720px), (max-height: 560px)';
 
 export default function SpatialStudio() {
@@ -21,6 +28,20 @@ export default function SpatialStudio() {
   const [active, setActive] = useState(0);
   const [workStage, setWorkStage] = useState(0);
   const [practiceStage, setPracticeStage] = useState(0);
+
+  const go = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
+    const studio = host.current;
+    const stage = viewport.current;
+    if (!studio || !stage || !rail.current) return;
+    if (matchMedia(readingQuery).matches) {
+      const room = index === 0 ? studio : rail.current.querySelectorAll<HTMLElement>(':scope > .room-exhibit')[index];
+      room?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      return;
+    }
+    const distance = studio.offsetHeight - stage.offsetHeight;
+    const top = studio.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + studioRoomProgress(index) * distance, behavior });
+  }, []);
 
   useLayoutEffect(() => {
     if (!host.current || !viewport.current || !rail.current || !architecture.current || !progressBar.current) return;
@@ -106,30 +127,28 @@ export default function SpatialStudio() {
       if (!raf) raf = requestAnimationFrame(render);
     }
 
+    function visitHash() {
+      const hash = window.location.hash.slice(1);
+      const index = roomHashes.findIndex(hashes => hashes.includes(hash));
+      if (index >= 0) go(index, 'instant');
+    }
+
+    visitHash();
     render();
+    window.addEventListener('hashchange', visitHash);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     media.addEventListener('change', schedule);
     reducedMotion.addEventListener('change', schedule);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('hashchange', visitHash);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       media.removeEventListener('change', schedule);
       reducedMotion.removeEventListener('change', schedule);
     };
-  }, []);
-
-  function go(index: number) {
-    if (!host.current || !viewport.current || !rail.current) return;
-    if (matchMedia(readingQuery).matches) {
-      rail.current.querySelectorAll<HTMLElement>(':scope > .room-exhibit')[index]?.scrollIntoView({ behavior: 'instant' });
-      return;
-    }
-    const distance = host.current.offsetHeight - viewport.current.offsetHeight;
-    const top = host.current.getBoundingClientRect().top + scrollY;
-    window.scrollTo({ top: top + studioRoomProgress(index) * distance, behavior: 'smooth' });
-  }
+  }, [go]);
 
   return (
     <section id="intro" ref={host} className="spatial-studio" style={{ '--studio-height': `${STUDIO_HEIGHT_SVH}svh` } as CSSProperties} aria-label="Portfolio studio">
@@ -158,11 +177,11 @@ export default function SpatialStudio() {
                 <div className="exhibit-copy">
                   <p className="room-label">01 / BANKING &amp; BFSI</p>
                   <h1>Building better<br/>banking products.</h1>
-                  <p className="room-lede">Product Owner · Senior Business Analyst</p>
+                  <p className="room-lede">Lead Business Analyst · Product Owner</p>
                   <p>Digital banking, payments, lending, and core banking integration. I use Agentic AI workflows to turn customer usage signals into roadmap recommendations.</p>
                   <div className="studio-actions">
                     <button type="button" onClick={() => go(1)}>Explore banking experience</button>
-                    <a className="room-secondary" href={`${import.meta.env.BASE_URL}Ta-Anh-Luan-CV.pdf`} download>Download CV</a>
+                    <a className="room-secondary" href={cvData.href} download={cvData.filename}>Download CV</a>
                   </div>
                 </div>
                 <StudioPortrait/>

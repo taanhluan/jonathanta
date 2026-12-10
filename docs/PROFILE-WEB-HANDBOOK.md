@@ -208,3 +208,7 @@ Banking Practice uses a separate three-layer workbench for banking domain, BA/PO
 The separate Vietnamese mentoring route uses the same light and dark material tokens. Its hero opens with an interactive account-opening exercise. The Agentic AI exercise uses hypothetical aggregated signals and asks the BA to review evidence before changing roadmap priorities. Learning tracks, COLE evidence, feedback and the email-draft form remain available in vertical reading order.
 
 Checked in Chrome at 1440×900, 1280×600, 768×620 and 390×844. Both scroll directions produce the same reveal states. Desktop and touch controls, light and dark themes, reduced motion, and the local mentoring email draft were exercised. Build and diff checks passed.
+
+## Public release reconciliation
+
+Merged the newer public career chronology from GitHub into the studio and CV. Datum Consulting and Dai-ichi Life Vietnam appear in Career Experience, and Axon Active Vietnam uses November 2024 through June 2025. The downloadable two-page CV has separate education and professional credentials, with company and client marks. Its source is `content/cv.json` and it is regenerated with `scripts/generate_cv.py`. Versioned CV links and older portfolio section anchors lead to their corresponding studio rooms.

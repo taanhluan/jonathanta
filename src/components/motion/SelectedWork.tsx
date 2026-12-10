@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState, type KeyboardEvent } from 'react';
 import { Database, ListChecks, ScanSearch } from 'lucide-react';
-import { caseStudies, featuredBankingCase } from '../../data/portfolioData';
+import { caseStudies, cvData, featuredBankingCase } from '../../data/portfolioData';
 import './studio-work.css';
 
 const bankingCase = featuredBankingCase;
@@ -104,7 +104,7 @@ export default function SelectedWork({ scrollStage }: { scrollStage: number }) {
               <p>{bankingCase.problem}</p>
               <p>{bankingCase.decision}</p>
               <p>{bankingCase.outcome}</p>
-              <a className="work-source" href={`${import.meta.env.BASE_URL}Ta-Anh-Luan-CV.pdf`} target="_blank" rel="noreferrer">
+              <a className="work-source" href={cvData.href} target="_blank" rel="noreferrer">
                 View the project in my CV
               </a>
             </details>

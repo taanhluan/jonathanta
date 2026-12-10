@@ -9,8 +9,8 @@ const metadata = {
     description: 'Đào tạo và mentoring Business Analyst ngành Ngân hàng, từ Fresher đến Senior. Thực hành nghiệp vụ, phân tích hệ thống và khám phá Agentic AI cho BA.',
   },
   portfolio: {
-    title: 'Tạ Anh Luận | Banking Product Owner & Senior Business Analyst',
-    description: 'Tạ Anh Luận, banking Product Owner and Senior Business Analyst. Digital banking delivery, BFSI experience, and Agentic AI workflows for product strategy.',
+    title: 'Tạ Anh Luận | Lead Business Analyst & Banking Product Owner',
+    description: 'Tạ Anh Luận, Lead Business Analyst and Banking Product Owner. Digital banking delivery, BFSI experience, and Agentic AI workflows for product strategy.',
   },
 };
 
@@ -29,10 +29,6 @@ export default function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.title = page.title;
     if (training) window.scrollTo(0, 0);
-    else if (window.location.hash === '#intro') {
-      const frame = requestAnimationFrame(() => document.getElementById('intro')?.scrollIntoView());
-      return () => cancelAnimationFrame(frame);
-    }
   }, [training]);
 
   return training ? <TrainingPage/> : <Portfolio/>;

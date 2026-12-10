@@ -1,0 +1,200 @@
+{
+  "name": "Tạ Anh Luận",
+  "title": "Lead Business Analyst | Banking Product Owner",
+  "location": "Ho Chi Minh City, Vietnam",
+  "phone": "+84 939 451 139",
+  "email": "taanhluan@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/taanhluan/",
+  "portfolio": "https://taanhluan.github.io/jonathanta/",
+  "summary": "I help deliver digital banking products across payments, lending and core banking integrations. I turn customer needs and business rules into prioritized backlogs, testable requirements and release plans. My wider BFSI experience covers consumer finance and insurance.",
+  "expertise": [
+    [
+      "Banking and platforms",
+      "Digital banking, payments, lending, eKYC, AML, Backbase, Temenos T24"
+    ],
+    [
+      "Product delivery",
+      "Backlog ownership, roadmaps, user stories, acceptance criteria, UAT"
+    ]
+  ],
+  "recent": [
+    {
+      "company": "Datum Consulting",
+      "role": "Lead Business Analyst · Product Owner",
+      "period": "Nov 2025 - Present",
+      "bullets": [
+        "Clarify banking requirements, dependencies and acceptance criteria, prioritize the backlog and mentor business analysts."
+      ]
+    },
+    {
+      "company": "Dai-ichi Life Vietnam",
+      "role": "Senior Business Analyst · Insurance",
+      "period": "Jul 2025 - Dec 2025",
+      "bullets": [
+        "Supported analysis planning and clarified insurance operations requirements with business stakeholders."
+      ],
+      "logos": [
+        "daiichi-life.svg"
+      ]
+    },
+    {
+      "company": "Axon Active Vietnam",
+      "role": "Product Owner · Migros Bank (Switzerland)",
+      "period": "Nov 2024 - Jun 2025",
+      "bullets": [
+        "Owned the Migros Bank digital banking backlog, balancing customer needs, business value and compliance. Coordinated stakeholders and Agile delivery."
+      ],
+      "logos": [
+        "axon.webp",
+        "migros-bank.svg"
+      ]
+    },
+    {
+      "company": "BIC Bank Cambodia",
+      "role": "Senior Business Analyst / Product Owner",
+      "period": "Oct 2023 - Oct 2024",
+      "bullets": [
+        "Led implementation of a centralized Payment Hub that improved transaction processing efficiency. Coordinated AML and Backbase/T24 integrations."
+      ],
+      "logos": [
+        "bic-bank.png"
+      ]
+    },
+    {
+      "company": "Xebia Group",
+      "role": "Senior Business Analyst · ABBank Corporate Digital Banking",
+      "period": "Nov 2022 - Oct 2023",
+      "bullets": [
+        "Led analysis of ABBank corporate digital banking and oversaw Backbase/T24 integration. Helped deliver lending, eKYC and transaction banking."
+      ],
+      "logos": [
+        "xebia.svg",
+        "abbank.png"
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "company": "FPT Software",
+      "role": "Project Manager / Scrum Master",
+      "period": "Apr 2022 - Nov 2022",
+      "bullets": [
+        "Coordinated scope, schedules and budgets across three e-commerce and manufacturing projects with a team of 40+."
+      ],
+      "logos": [
+        "fpt.webp"
+      ]
+    },
+    {
+      "company": "Amaris Consulting (Mantu Group)",
+      "role": "Senior Business Analyst / Scrum Master",
+      "period": "Jan 2021 - Apr 2022",
+      "bullets": [
+        "Produced functional specifications and supported testing, UAT and data migration across two insurance transformation projects."
+      ],
+      "logos": [
+        "amaris.png"
+      ]
+    },
+    {
+      "company": "JACCS Financial Group",
+      "role": "Senior Business Analyst",
+      "period": "Aug 2020 - Jan 2021",
+      "bullets": [
+        "Analyzed card-business change requests, clarified requirements with vendors and prepared test scenarios."
+      ],
+      "logos": [
+        "jaccs.png"
+      ]
+    },
+    {
+      "company": "Innotech",
+      "role": "Senior Business Analyst",
+      "period": "May 2020 - Aug 2020",
+      "bullets": [
+        "Defined requirements, solution scope and backlog priorities for financial transformation."
+      ],
+      "logos": [
+        "innotech.png"
+      ]
+    },
+    {
+      "company": "Home Credit",
+      "role": "Project Coordinator / Business Analyst",
+      "period": "Jun 2018 - May 2020",
+      "bullets": [
+        "Translated requirements into EPIC configuration, supported releases and contributed to technology transfer in Prague."
+      ],
+      "logos": [
+        "home-credit.webp"
+      ]
+    },
+    {
+      "company": "Maersk Line",
+      "role": "Technical Support",
+      "period": "Apr 2017 - Jun 2018",
+      "bullets": [
+        "Supported IT operational risk intake, reporting and remediation tracking across technology portfolios."
+      ],
+      "logos": [
+        "maersk.svg"
+      ]
+    },
+    {
+      "company": "Independent Work",
+      "role": "Freelancer",
+      "period": "2014 - 2016",
+      "bullets": [
+        "Worked independently alongside university studies."
+      ]
+    }
+  ],
+  "mentoring": {
+    "organization": "COLE",
+    "title": "Bank & Finance Instructor",
+    "logo": "cole.png",
+    "url": "https://cole.vn/giang-vien/ta-anh-luan-13649",
+    "description": "Teach banking domain concepts and requirements analysis through case work in the Business Analyst Domain Bootcamp."
+  },
+  "education": {
+    "school": "Industrial University of Ho Chi Minh City",
+    "study": "Information Technology · Network Engineering",
+    "period": "2014 - 2018",
+    "logo": "iuh.png",
+    "source": "https://iuh.edu.vn/en/nhan-dien-thuong-hieu.html"
+  },
+  "credentials": {
+    "certifications": [
+      {
+        "title": "Professional Scrum Product Owner I (PSPO I)",
+        "detail": "Dec 2024",
+        "logo": "pspo-i.png"
+      },
+      {
+        "title": "Scrum Certification",
+        "detail": "2022"
+      },
+      {
+        "title": "TOEIC",
+        "detail": "Score 800, 2014",
+        "score": true
+      }
+    ],
+    "training": [
+      {
+        "title": "Advanced Business Analysis",
+        "detail": "35 IIBA PDUs, Jan 2025"
+      },
+      {
+        "title": "PMP Exam Prep Seminar"
+      },
+      {
+        "title": "Fundamentals of Agile"
+      },
+      {
+        "title": "Beginning Project Management (Level One)"
+      }
+    ]
+  },
+  "agenticAI": "I use an AI agent to automate collection of product usage signals, analyze customer behavior and turn patterns into roadmap recommendations for Product Owner review."
+}
